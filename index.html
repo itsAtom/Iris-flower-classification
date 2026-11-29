@@ -48,9 +48,23 @@
         }
 
         .tag {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-size: 11px;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             color: var(--muted);
+        }
+
+        .flower-icon {
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #d4dacb;
+            border-radius: 50%;
+            color: #71845e;
+            font-size: 16px;
         }
 
         main {
@@ -121,7 +135,7 @@
             background: var(--white);
             padding: 38px;
             border: 1px solid #e4e3d8;
-            border-radius: 12px;
+            border-radius: 20px;
             box-shadow: 0 20px 55px #253b3010;
         }
 
@@ -170,7 +184,7 @@
             padding: 14px;
             border: 1px solid #dfe2d8;
             background: #fafaf6;
-            border-radius: 6px;
+            border-radius: 12px;
             font-size: 16px;
             color: var(--green);
             outline: none;
@@ -189,7 +203,7 @@
             background: var(--green);
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 12px;
             font-weight: bold;
             letter-spacing: 1.5px;
@@ -212,7 +226,7 @@
             display: none;
             margin-top: 28px;
             border: 1px solid #e1e5da;
-            border-radius: 9px;
+            border-radius: 14px;
             overflow: hidden;
             background: #f5f7f0;
         }
@@ -315,7 +329,12 @@
             }
 
             .tag {
-                display: none;
+                font-size: 0;
+                letter-spacing: 0;
+            }
+
+            .flower-icon {
+                font-size: 16px;
             }
 
             main {
@@ -334,7 +353,10 @@
 
     <header>
         <div class="logo">IRISCOPE<span>.</span></div>
-        <div class="tag">A MACHINE LEARNING EXPERIMENT</div>
+        <div class="tag">
+            <span class="flower-icon">✿</span>
+            <span>THE IRIS COLLECTION</span>
+        </div>
     </header>
 
     <main>
@@ -457,8 +479,8 @@
             "setosa": {
                 name: "Iris Setosa",
                 description: "A distinctive Iris species known for its delicate petals and compact flower structure.",
-                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Iris_setosa.JPG",
-                source: "https://commons.wikimedia.org/wiki/File:Iris_setosa.JPG"
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Iris_setosa_-_2.jpg",
+                source: "https://commons.wikimedia.org/wiki/Category:Iris_setosa"
             },
             "versicolor": {
                 name: "Iris Versicolor",
@@ -519,15 +541,12 @@
                 description.textContent = flower.description;
                 flowerImage.src = flower.image;
                 flowerImage.alt = flower.name + " flower";
+                flowerImage.style.display = "block";
                 imageSource.href = flower.source;
 
                 flowerImage.onerror = function() {
                     this.alt = "Flower image could not be loaded.";
                     this.style.display = "none";
-                };
-
-                flowerImage.onload = function() {
-                    this.style.display = "block";
                 };
 
                 result.style.display = "block";
