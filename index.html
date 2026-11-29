@@ -13,19 +13,28 @@
             padding: 0;
         }
 
+        :root {
+            --green: #203d30;
+            --deep-green: #142b22;
+            --sage: #829477;
+            --cream: #f5f2e9;
+            --white: #fffefa;
+            --muted: #788276;
+        }
+
         body {
-            background: #f4f1e8;
-            color: #203b30;
+            background: var(--cream);
+            color: var(--green);
             font-family: Arial, sans-serif;
             min-height: 100vh;
         }
 
         header {
-            padding: 25px 8%;
+            padding: 23px 8%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #d9ddcf;
+            border-bottom: 1px solid #dedfd3;
         }
 
         .logo {
@@ -34,62 +43,113 @@
             letter-spacing: 3px;
         }
 
+        .logo span {
+            color: var(--sage);
+        }
+
         .tag {
-            font-size: 12px;
+            font-size: 11px;
             letter-spacing: 2px;
-            color: #73816e;
+            color: var(--muted);
         }
 
         main {
-            max-width: 1050px;
+            max-width: 1120px;
             margin: 65px auto;
             padding: 0 25px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 55px;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 65px;
             align-items: center;
         }
 
-        .intro h1 {
-            font-family: Georgia, serif;
-            font-size: clamp(42px, 6vw, 68px);
-            line-height: 1.05;
-            margin: 20px 0;
-            font-weight: 500;
-        }
-
-        .intro p {
-            color: #697568;
-            line-height: 1.8;
-            max-width: 430px;
-        }
-
         .eyebrow {
-            color: #82915d;
-            font-size: 12px;
+            color: #71845e;
+            font-size: 11px;
             letter-spacing: 3px;
             font-weight: bold;
         }
 
+        .intro h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(43px, 5vw, 66px);
+            line-height: 1.08;
+            font-weight: 500;
+            margin: 22px 0;
+        }
+
+        .intro h1 em {
+            color: #788b65;
+            font-weight: 400;
+        }
+
+        .intro p {
+            color: #737e70;
+            line-height: 1.9;
+            max-width: 420px;
+            font-size: 14px;
+        }
+
+        .features {
+            display: flex;
+            gap: 25px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            border-left: 2px solid #a3ad91;
+            padding-left: 12px;
+        }
+
+        .feature strong {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 21px;
+            font-weight: 500;
+        }
+
+        .feature span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
         .panel {
-            background: #fffef9;
-            padding: 35px;
-            border: 1px solid #e2e3d8;
-            border-radius: 8px;
-            box-shadow: 0 15px 45px #253b3010;
+            background: var(--white);
+            padding: 38px;
+            border: 1px solid #e4e3d8;
+            border-radius: 12px;
+            box-shadow: 0 20px 55px #253b3010;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            gap: 12px;
         }
 
         .panel h2 {
             font-family: Georgia, serif;
             font-size: 27px;
             font-weight: 500;
-            margin-bottom: 8px;
         }
 
-        .panel > p {
-            color: #7b8577;
-            font-size: 13px;
-            margin-bottom: 28px;
+        .panel-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .step {
+            color: #829477;
+            font-size: 11px;
+            letter-spacing: 1px;
+            white-space: nowrap;
         }
 
         .fields {
@@ -108,98 +168,163 @@
         input {
             width: 100%;
             padding: 14px;
-            border: 1px solid #dce0d5;
-            background: #fafaf5;
-            border-radius: 4px;
+            border: 1px solid #dfe2d8;
+            background: #fafaf6;
+            border-radius: 6px;
             font-size: 16px;
-            color: #203b30;
+            color: var(--green);
             outline: none;
+            transition: border 0.2s, box-shadow 0.2s;
         }
 
         input:focus {
-            border-color: #728b57;
+            border-color: #829477;
+            box-shadow: 0 0 0 3px #82947720;
         }
 
         button {
             width: 100%;
-            padding: 16px;
+            padding: 17px;
             margin-top: 28px;
-            background: #294b39;
+            background: var(--green);
             color: white;
             border: none;
-            border-radius: 4px;
-            font-size: 13px;
-            letter-spacing: 1px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: background 0.2s, transform 0.2s;
         }
 
         button:hover {
-            background: #42664b;
+            background: #365943;
+            transform: translateY(-1px);
         }
 
         button:disabled {
-            opacity: 0.6;
+            opacity: 0.65;
             cursor: wait;
+            transform: none;
         }
 
         #result {
             display: none;
-            margin-top: 25px;
+            margin-top: 28px;
+            border: 1px solid #e1e5da;
+            border-radius: 9px;
+            overflow: hidden;
+            background: #f5f7f0;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            background: #e9eddf;
+        }
+
+        .result-content {
             padding: 20px;
-            background: #edf2e8;
-            border-left: 4px solid #728b57;
         }
 
         #result small {
-            color: #75836d;
+            color: #78876d;
             letter-spacing: 2px;
             font-size: 10px;
         }
 
         #prediction {
             font-family: Georgia, serif;
-            font-size: 27px;
+            font-size: 29px;
             margin-top: 8px;
-            color: #294b39;
+            color: var(--green);
+        }
+
+        #description {
+            color: #788276;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .image-credit {
+            display: block;
+            color: #899184;
+            font-size: 10px;
+            margin-top: 12px;
+        }
+
+        .image-credit a {
+            color: #687c5c;
         }
 
         #message {
-            color: #9a5144;
+            color: #a04f43;
             font-size: 13px;
+            line-height: 1.5;
             margin-top: 15px;
+        }
+
+        .note {
+            color: #8b9387;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 18px;
         }
 
         footer {
             text-align: center;
             padding: 25px;
             color: #899184;
-            font-size: 12px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid #dedfd3;
         }
 
-        @media (max-width: 750px) {
+        @media (max-width: 800px) {
             main {
                 grid-template-columns: 1fr;
-                margin: 40px auto;
+                margin: 42px auto;
                 gap: 35px;
+                max-width: 650px;
+            }
+
+            .intro h1 {
+                max-width: 520px;
+            }
+
+            .intro p {
+                max-width: 520px;
             }
 
             header {
                 padding: 20px 6%;
             }
-
-            .tag {
-                display: none;
-            }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 480px) {
             .panel {
-                padding: 23px;
+                padding: 24px 20px;
             }
 
             .fields {
                 grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .tag {
+                display: none;
+            }
+
+            main {
+                padding: 0 18px;
+                margin: 32px auto;
+            }
+
+            .result-image {
+                height: 190px;
             }
         }
     </style>
@@ -208,7 +333,7 @@
 <body>
 
     <header>
-        <div class="logo">IRISCOPE.</div>
+        <div class="logo">IRISCOPE<span>.</span></div>
         <div class="tag">A MACHINE LEARNING EXPERIMENT</div>
     </header>
 
@@ -216,19 +341,40 @@
         <section class="intro">
             <div class="eyebrow">BOTANICAL IDENTIFICATION</div>
 
-            <h1>Discover the species behind the flower.</h1>
+            <h1>Discover the species behind <em>the flower.</em></h1>
 
             <p>
-                IRISCOPE uses machine learning to identify
-                Iris flower species from their physical
-                measurements. Enter four measurements to
-                discover your prediction.
+                Explore the world of Iris flowers through machine learning.
+                Enter four physical measurements and let the trained
+                classification model identify the predicted species.
             </p>
+
+            <div class="features">
+                <div class="feature">
+                    <strong>04</strong>
+                    <span>INPUT FEATURES</span>
+                </div>
+
+                <div class="feature">
+                    <strong>03</strong>
+                    <span>IRIS SPECIES</span>
+                </div>
+
+                <div class="feature">
+                    <strong>ML</strong>
+                    <span>CLASSIFICATION</span>
+                </div>
+            </div>
         </section>
 
         <section class="panel">
-            <h2>Flower measurements</h2>
-            <p>Enter the measurements in centimetres.</p>
+            <div class="panel-heading">
+                <div>
+                    <h2>Flower measurements</h2>
+                    <p>Enter all measurements in centimetres.</p>
+                </div>
+                <span class="step">01 / 02</span>
+            </div>
 
             <form id="irisForm">
                 <div class="fields">
@@ -236,25 +382,29 @@
                     <div>
                         <label for="sepal_length">Sepal length (cm)</label>
                         <input type="number" id="sepal_length"
-                            step="0.1" min="0.1" max="10" value="5.1" required>
+                            step="0.1" min="0.1" max="10"
+                            value="5.1" required>
                     </div>
 
                     <div>
                         <label for="sepal_width">Sepal width (cm)</label>
                         <input type="number" id="sepal_width"
-                            step="0.1" min="0.1" max="10" value="3.5" required>
+                            step="0.1" min="0.1" max="10"
+                            value="3.5" required>
                     </div>
 
                     <div>
                         <label for="petal_length">Petal length (cm)</label>
                         <input type="number" id="petal_length"
-                            step="0.1" min="0.1" max="10" value="1.4" required>
+                            step="0.1" min="0.1" max="10"
+                            value="1.4" required>
                     </div>
 
                     <div>
                         <label for="petal_width">Petal width (cm)</label>
                         <input type="number" id="petal_width"
-                            step="0.1" min="0.1" max="10" value="0.2" required>
+                            step="0.1" min="0.1" max="10"
+                            value="0.2" required>
                     </div>
 
                 </div>
@@ -265,11 +415,27 @@
             </form>
 
             <div id="result">
-                <small>PREDICTED SPECIES</small>
-                <div id="prediction"></div>
+                <img id="flowerImage" class="result-image"
+                    src="" alt="Predicted Iris flower">
+
+                <div class="result-content">
+                    <small>PREDICTED SPECIES</small>
+                    <div id="prediction"></div>
+                    <p id="description"></p>
+                    <span class="image-credit">
+                        Flower image:
+                        <a id="imageSource" href="#" target="_blank"
+                            rel="noopener noreferrer">Wikimedia Commons</a>
+                    </span>
+                </div>
             </div>
 
-            <div id="message"></div>
+            <div id="message" role="alert"></div>
+
+            <p class="note">
+                This project is an educational machine learning demonstration.
+                Predictions are based on the measurements entered.
+            </p>
         </section>
     </main>
 
@@ -282,7 +448,31 @@
         const button = document.getElementById("predictBtn");
         const result = document.getElementById("result");
         const prediction = document.getElementById("prediction");
+        const description = document.getElementById("description");
+        const flowerImage = document.getElementById("flowerImage");
+        const imageSource = document.getElementById("imageSource");
         const message = document.getElementById("message");
+
+        const flowerDetails = {
+            "setosa": {
+                name: "Iris Setosa",
+                description: "A distinctive Iris species known for its delicate petals and compact flower structure.",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Iris_setosa.JPG",
+                source: "https://commons.wikimedia.org/wiki/File:Iris_setosa.JPG"
+            },
+            "versicolor": {
+                name: "Iris Versicolor",
+                description: "Also known as the blue flag Iris, this species is recognised by its striking blue-violet flowers.",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Iris_versicolor.jpg",
+                source: "https://commons.wikimedia.org/wiki/File:Iris_versicolor.jpg"
+            },
+            "virginica": {
+                name: "Iris Virginica",
+                description: "A tall-growing Iris species commonly known as the Virginia Iris.",
+                image: "https://commons.wikimedia.org/wiki/Special:FilePath/Iris_virginica.jpg",
+                source: "https://commons.wikimedia.org/wiki/File:Iris_virginica.jpg"
+            }
+        };
 
         form.addEventListener("submit", async function(event) {
             event.preventDefault();
@@ -314,7 +504,32 @@
                     throw new Error(output.error || "Prediction failed.");
                 }
 
-                prediction.textContent = output.prediction;
+                const speciesKey = String(output.prediction)
+                    .trim()
+                    .toLowerCase()
+                    .replace(/^iris\s+/, "");
+
+                const flower = flowerDetails[speciesKey];
+
+                if (!flower) {
+                    throw new Error("The model returned an unrecognised species.");
+                }
+
+                prediction.textContent = flower.name;
+                description.textContent = flower.description;
+                flowerImage.src = flower.image;
+                flowerImage.alt = flower.name + " flower";
+                imageSource.href = flower.source;
+
+                flowerImage.onerror = function() {
+                    this.alt = "Flower image could not be loaded.";
+                    this.style.display = "none";
+                };
+
+                flowerImage.onload = function() {
+                    this.style.display = "block";
+                };
+
                 result.style.display = "block";
 
             } catch (error) {
